@@ -2,8 +2,11 @@ package com.franchise.management.infrastructure.entrypoint.rest.controller;
 
 import com.franchise.management.domain.port.in.AddProductUseCase;
 import com.franchise.management.domain.port.in.DeleteProductUseCase;
+import com.franchise.management.domain.port.in.UpdateBranchNameUseCase;
+import com.franchise.management.infrastructure.entrypoint.rest.dto.BranchResponse;
 import com.franchise.management.infrastructure.entrypoint.rest.dto.CreateProductRequest;
 import com.franchise.management.infrastructure.entrypoint.rest.dto.ProductResponse;
+import com.franchise.management.infrastructure.entrypoint.rest.dto.UpdateNameRequest;
 import com.franchise.management.infrastructure.entrypoint.rest.mapper.RestMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -11,6 +14,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,6 +33,7 @@ public class BranchController {
 
 	private final AddProductUseCase addProductUseCase;
 	private final DeleteProductUseCase deleteProductUseCase;
+	private final UpdateBranchNameUseCase updateBranchNameUseCase;
 
 	@PostMapping("/{branchId}/products")
 	@ResponseStatus(HttpStatus.CREATED)
@@ -49,5 +54,15 @@ public class BranchController {
 			@PathVariable UUID productId
 	) {
 		return deleteProductUseCase.deleteProduct(branchId, productId);
+	}
+
+	@PatchMapping("/{branchId}/name")
+	@Operation(summary = "Update the name of a branch")
+	public Mono<BranchResponse> updateName(
+			@PathVariable UUID branchId,
+			@Valid @RequestBody UpdateNameRequest request
+	) {
+		return updateBranchNameUseCase.updateName(branchId, request.name())
+				.map(RestMapper::toResponse);
 	}
 }

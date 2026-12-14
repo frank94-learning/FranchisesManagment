@@ -1,7 +1,9 @@
 package com.franchise.management.infrastructure.entrypoint.rest.controller;
 
+import com.franchise.management.domain.port.in.UpdateProductNameUseCase;
 import com.franchise.management.domain.port.in.UpdateProductStockUseCase;
 import com.franchise.management.infrastructure.entrypoint.rest.dto.ProductResponse;
+import com.franchise.management.infrastructure.entrypoint.rest.dto.UpdateNameRequest;
 import com.franchise.management.infrastructure.entrypoint.rest.dto.UpdateStockRequest;
 import com.franchise.management.infrastructure.entrypoint.rest.mapper.RestMapper;
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,6 +26,7 @@ import java.util.UUID;
 public class ProductController {
 
 	private final UpdateProductStockUseCase updateProductStockUseCase;
+	private final UpdateProductNameUseCase updateProductNameUseCase;
 
 	@PatchMapping("/{productId}/stock")
 	@Operation(summary = "Update the stock of a product")
@@ -32,6 +35,16 @@ public class ProductController {
 			@Valid @RequestBody UpdateStockRequest request
 	) {
 		return updateProductStockUseCase.updateStock(productId, request.stock())
+				.map(RestMapper::toResponse);
+	}
+
+	@PatchMapping("/{productId}/name")
+	@Operation(summary = "Update the name of a product")
+	public Mono<ProductResponse> updateName(
+			@PathVariable UUID productId,
+			@Valid @RequestBody UpdateNameRequest request
+	) {
+		return updateProductNameUseCase.updateName(productId, request.name())
 				.map(RestMapper::toResponse);
 	}
 }
