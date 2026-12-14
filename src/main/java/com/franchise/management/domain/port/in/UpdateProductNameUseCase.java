@@ -1,0 +1,11 @@
+package com.franchise.management.domain.port.in;
+
+import com.franchise.management.domain.model.Product;
+import reactor.core.publisher.Mono;
+
+import java.util.UUID;
+
+public interface UpdateProductNameUseCase {
+
+	Mono<Product> updateName(UUID productId, String name);
+}
