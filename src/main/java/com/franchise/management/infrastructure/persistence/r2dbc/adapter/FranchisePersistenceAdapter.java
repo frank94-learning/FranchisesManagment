@@ -8,6 +8,7 @@ import com.franchise.management.infrastructure.persistence.r2dbc.repository.Fran
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -29,6 +30,11 @@ public class FranchisePersistenceAdapter implements FranchiseRepositoryPort {
 	@Override
 	public Mono<Franchise> findById(UUID id) {
 		return repository.findById(id).map(PersistenceMapper::toDomain);
+	}
+
+	@Override
+	public Flux<Franchise> findAll() {
+		return repository.findAll().map(PersistenceMapper::toDomain);
 	}
 
 	@Override

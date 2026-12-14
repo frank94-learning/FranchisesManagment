@@ -4,6 +4,7 @@ import com.franchise.management.application.usecase.AddBranchService;
 import com.franchise.management.application.usecase.AddProductService;
 import com.franchise.management.application.usecase.CreateFranchiseService;
 import com.franchise.management.application.usecase.DeleteProductService;
+import com.franchise.management.application.usecase.GetFranchisesService;
 import com.franchise.management.application.usecase.GetTopStockProductsService;
 import com.franchise.management.application.usecase.UpdateBranchNameService;
 import com.franchise.management.application.usecase.UpdateFranchiseNameService;
@@ -13,6 +14,7 @@ import com.franchise.management.domain.port.in.AddBranchUseCase;
 import com.franchise.management.domain.port.in.AddProductUseCase;
 import com.franchise.management.domain.port.in.CreateFranchiseUseCase;
 import com.franchise.management.domain.port.in.DeleteProductUseCase;
+import com.franchise.management.domain.port.in.GetFranchisesUseCase;
 import com.franchise.management.domain.port.in.GetTopStockProductsUseCase;
 import com.franchise.management.domain.port.in.UpdateBranchNameUseCase;
 import com.franchise.management.domain.port.in.UpdateFranchiseNameUseCase;
@@ -30,6 +32,11 @@ public class UseCaseConfig {
 	@Bean
 	public CreateFranchiseUseCase createFranchiseUseCase(FranchiseRepositoryPort franchiseRepositoryPort) {
 		return new CreateFranchiseService(franchiseRepositoryPort);
+	}
+
+	@Bean
+	public GetFranchisesUseCase getFranchisesUseCase(FranchiseRepositoryPort franchiseRepositoryPort) {
+		return new GetFranchisesService(franchiseRepositoryPort);
 	}
 
 	@Bean

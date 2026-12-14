@@ -98,6 +98,18 @@ Una vez creadas las tablas, puedes ejecutar el script [scripts/seed.sql](scripts
 
 ---
 
+## Despliegue en la Nube (Render)
+
+La aplicación se encuentra desplegada en **Render** usando el [Dockerfile](Dockerfile):
+
+- **URL base:** `https://franchisesmanagment.onrender.com`
+- **Swagger UI:** `https://franchisesmanagment.onrender.com/swagger-ui.html`
+- **Health Check:** `https://franchisesmanagment.onrender.com/actuator/health`
+
+El repositorio también incluye [.github/workflows/ci.yml](.github/workflows/ci.yml) para ejecutar `mvnw test` automáticamente en cada push o pull request.
+
+---
+
 ## Documentación de la API
 
 Con la aplicación en ejecución:
@@ -110,6 +122,7 @@ Con la aplicación en ejecución:
 
 | Método   | Ruta                                                  | Descripción                                             | Código OK |
 | -------- | ----------------------------------------------------- | ------------------------------------------------------- | --------- |
+| `GET`    | `/api/v1/franchises`                                  | Listar todas las franquicias                            | `200`     |
 | `POST`   | `/api/v1/franchises`                                  | Crear una franquicia                                    | `201`     |
 | `PATCH`  | `/api/v1/franchises/{franchiseId}/name`               | Actualizar el nombre de una franquicia                  | `200`     |
 | `POST`   | `/api/v1/franchises/{franchiseId}/branches`           | Agregar una sucursal a una franquicia                   | `201`     |
