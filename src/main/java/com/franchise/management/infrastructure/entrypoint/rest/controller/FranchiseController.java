@@ -2,6 +2,7 @@ package com.franchise.management.infrastructure.entrypoint.rest.controller;
 
 import com.franchise.management.domain.port.in.AddBranchUseCase;
 import com.franchise.management.domain.port.in.CreateFranchiseUseCase;
+import com.franchise.management.domain.port.in.GetFranchisesUseCase;
 import com.franchise.management.domain.port.in.GetTopStockProductsUseCase;
 import com.franchise.management.domain.port.in.UpdateFranchiseNameUseCase;
 import com.franchise.management.infrastructure.entrypoint.rest.dto.BranchResponse;
@@ -36,6 +37,7 @@ import java.util.UUID;
 public class FranchiseController {
 
 	private final CreateFranchiseUseCase createFranchiseUseCase;
+	private final GetFranchisesUseCase getFranchisesUseCase;
 	private final AddBranchUseCase addBranchUseCase;
 	private final GetTopStockProductsUseCase getTopStockProductsUseCase;
 	private final UpdateFranchiseNameUseCase updateFranchiseNameUseCase;
@@ -45,6 +47,13 @@ public class FranchiseController {
 	@Operation(summary = "Create a new franchise")
 	public Mono<FranchiseResponse> create(@Valid @RequestBody CreateFranchiseRequest request) {
 		return createFranchiseUseCase.create(request.name())
+				.map(RestMapper::toResponse);
+	}
+
+	@GetMapping
+	@Operation(summary = "List all franchises")
+	public Flux<FranchiseResponse> getAll() {
+		return getFranchisesUseCase.getAll()
 				.map(RestMapper::toResponse);
 	}
 

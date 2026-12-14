@@ -7,6 +7,7 @@ import com.franchise.management.domain.model.Franchise;
 import com.franchise.management.domain.model.TopStockProduct;
 import com.franchise.management.domain.port.in.AddBranchUseCase;
 import com.franchise.management.domain.port.in.CreateFranchiseUseCase;
+import com.franchise.management.domain.port.in.GetFranchisesUseCase;
 import com.franchise.management.domain.port.in.GetTopStockProductsUseCase;
 import com.franchise.management.domain.port.in.UpdateFranchiseNameUseCase;
 import com.franchise.management.infrastructure.entrypoint.rest.error.GlobalErrorHandler;
@@ -35,6 +36,9 @@ class FranchiseControllerTest {
 	private CreateFranchiseUseCase createFranchiseUseCase;
 
 	@MockitoBean
+	private GetFranchisesUseCase getFranchisesUseCase;
+
+	@MockitoBean
 	private AddBranchUseCase addBranchUseCase;
 
 	@MockitoBean
@@ -42,6 +46,21 @@ class FranchiseControllerTest {
 
 	@MockitoBean
 	private UpdateFranchiseNameUseCase updateFranchiseNameUseCase;
+
+	@Test
+	void getAll_shouldReturn200WithFranchises() {
+		UUID id = UUID.randomUUID();
+		when(getFranchisesUseCase.getAll())
+				.thenReturn(Flux.just(new Franchise(id, "Burger King")));
+
+		webTestClient.get()
+				.uri("/api/v1/franchises")
+				.exchange()
+				.expectStatus().isOk()
+				.expectBody()
+				.jsonPath("$[0].id").isEqualTo(id.toString())
+				.jsonPath("$[0].name").isEqualTo("Burger King");
+	}
 
 	@Test
 	void create_shouldReturn201() {
