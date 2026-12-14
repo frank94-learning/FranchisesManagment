@@ -1,0 +1,11 @@
+package com.franchise.management.infrastructure.entrypoint.rest.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record CreateFranchiseRequest(
+		@NotBlank(message = "Franchise name is required")
+		@Size(max = 150, message = "Franchise name must be at most 150 characters")
+		String name
+) {
+}

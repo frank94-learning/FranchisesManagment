@@ -1,0 +1,62 @@
+package com.franchise.management.infrastructure.config;
+
+import com.franchise.management.application.usecase.AddBranchService;
+import com.franchise.management.application.usecase.AddProductService;
+import com.franchise.management.application.usecase.CreateFranchiseService;
+import com.franchise.management.application.usecase.DeleteProductService;
+import com.franchise.management.application.usecase.GetTopStockProductsService;
+import com.franchise.management.application.usecase.UpdateProductStockService;
+import com.franchise.management.domain.port.in.AddBranchUseCase;
+import com.franchise.management.domain.port.in.AddProductUseCase;
+import com.franchise.management.domain.port.in.CreateFranchiseUseCase;
+import com.franchise.management.domain.port.in.DeleteProductUseCase;
+import com.franchise.management.domain.port.in.GetTopStockProductsUseCase;
+import com.franchise.management.domain.port.in.UpdateProductStockUseCase;
+import com.franchise.management.domain.port.out.BranchRepositoryPort;
+import com.franchise.management.domain.port.out.FranchiseRepositoryPort;
+import com.franchise.management.domain.port.out.ProductRepositoryPort;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class UseCaseConfig {
+
+	@Bean
+	public CreateFranchiseUseCase createFranchiseUseCase(FranchiseRepositoryPort franchiseRepositoryPort) {
+		return new CreateFranchiseService(franchiseRepositoryPort);
+	}
+
+	@Bean
+	public AddBranchUseCase addBranchUseCase(
+			FranchiseRepositoryPort franchiseRepositoryPort,
+			BranchRepositoryPort branchRepositoryPort
+	) {
+		return new AddBranchService(franchiseRepositoryPort, branchRepositoryPort);
+	}
+
+	@Bean
+	public AddProductUseCase addProductUseCase(
+			BranchRepositoryPort branchRepositoryPort,
+			ProductRepositoryPort productRepositoryPort
+	) {
+		return new AddProductService(branchRepositoryPort, productRepositoryPort);
+	}
+
+	@Bean
+	public DeleteProductUseCase deleteProductUseCase(ProductRepositoryPort productRepositoryPort) {
+		return new DeleteProductService(productRepositoryPort);
+	}
+
+	@Bean
+	public UpdateProductStockUseCase updateProductStockUseCase(ProductRepositoryPort productRepositoryPort) {
+		return new UpdateProductStockService(productRepositoryPort);
+	}
+
+	@Bean
+	public GetTopStockProductsUseCase getTopStockProductsUseCase(
+			FranchiseRepositoryPort franchiseRepositoryPort,
+			ProductRepositoryPort productRepositoryPort
+	) {
+		return new GetTopStockProductsService(franchiseRepositoryPort, productRepositoryPort);
+	}
+}
